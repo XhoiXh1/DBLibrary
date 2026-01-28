@@ -1,0 +1,21 @@
+CREATE DATABASE LibraryDB
+GO
+
+USE LibraryDB
+GO
+
+CREATE TABLE Libra(
+Id INT IDENTITY(1,1) PRIMARY KEY,
+Titulli NVARCHAR(30) NOT NULL,
+Autori NVARCHAR(30) NOT NULL,
+VitiBotimit INT NOT NULL,
+Statusi NVARCHAR(20) DEFAULT 'Lire' CHECK(Statusi IN('Lire', 'Huazuar'))
+);
+
+CREATE TABLE HuazimiLibrave(
+HuazimId INT IDENTITY(1,1) PRIMARY KEY,
+BookId INT,
+DataMarrjes INT NOT NULL,
+DataKthimit INT NOT NULL,
+FOREIGN KEY (BookId) REFERENCES Libra(Id)
+);
